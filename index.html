@@ -147,5 +147,12 @@
   <p class="footer-note">A toy. Replies are AI roleplay, not the real historical figures.</p>
 
   <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () =>
+        navigator.serviceWorker.register("sw.js").catch(() => {})
+      );
+    }
+  </script>
 </body>
 </html>
