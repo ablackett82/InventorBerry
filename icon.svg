@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="InventorBerry icon: a chat-bubble lightbulb">
+  <defs>
+    <!-- background -->
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#243349"/>
+      <stop offset="1" stop-color="#121821"/>
+    </linearGradient>
+    <!-- bulb glass -->
+    <radialGradient id="glass" cx="42%" cy="36%" r="70%">
+      <stop offset="0" stop-color="#fff3cf"/>
+      <stop offset="42%" stop-color="#ffd277"/>
+      <stop offset="100%" stop-color="#f5a623"/>
+    </radialGradient>
+    <!-- brass base -->
+    <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8ad55"/>
+      <stop offset="0.5" stop-color="#a9802f"/>
+      <stop offset="1" stop-color="#6f4f17"/>
+    </linearGradient>
+    <!-- glow behind bulb -->
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffce6b" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffce6b" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+
+  <!-- rounded-square app tile -->
+  <rect x="0" y="0" width="512" height="512" rx="116" fill="url(#bg)"/>
+
+  <!-- ambient glow -->
+  <circle cx="256" cy="214" r="190" fill="url(#glow)"/>
+
+  <!-- speech-bubble tail (lower-left) -->
+  <path d="M171 300 L150 372 L214 322 Z" fill="url(#glass)"/>
+
+  <!-- bulb glass = chat bubble body -->
+  <circle cx="256" cy="208" r="132" fill="url(#glass)"/>
+  <!-- glass highlight -->
+  <ellipse cx="212" cy="160" rx="46" ry="30" fill="#ffffff" opacity="0.45" filter="url(#soft)"/>
+
+  <!-- three filament dots = typing indicator -->
+  <g fill="#7a3d0c">
+    <circle cx="200" cy="214" r="19"/>
+    <circle cx="256" cy="214" r="19"/>
+    <circle cx="312" cy="214" r="19"/>
+  </g>
+  <g fill="#fff6dc">
+    <circle cx="200" cy="208" r="15"/>
+    <circle cx="256" cy="208" r="15"/>
+    <circle cx="312" cy="208" r="15"/>
+  </g>
+
+  <!-- neck -->
+  <path d="M210 322 q46 30 92 0 l-8 26 q-38 20 -76 0 Z" fill="#caa24e"/>
+
+  <!-- brass screw base with threads -->
+  <g>
+    <rect x="202" y="346" width="108" height="78" rx="12" fill="url(#brass)"/>
+    <g stroke="#4f380f" stroke-width="6" opacity="0.55" stroke-linecap="round">
+      <line x1="210" y1="368" x2="302" y2="368"/>
+      <line x1="210" y1="388" x2="302" y2="388"/>
+      <line x1="210" y1="408" x2="302" y2="408"/>
+    </g>
+    <!-- contact tip -->
+    <rect x="232" y="424" width="48" height="22" rx="11" fill="#8a6520"/>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+{
+  "name": "InventorBerry",
+  "short_name": "InventorBerry",
+  "description": "Chat with history's inventors on a BlackBerry-style messenger.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#121821",
+  "theme_color": "#121821",
+  "icons": [
+    { "src": "icon.svg", "type": "image/svg+xml", "sizes": "any", "purpose": "any" },
+    { "src": "icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}
