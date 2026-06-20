@@ -1,0 +1,5 @@
+# Local Claude Code settings — not part of the app
+.claude/
+
+# OS cruft
+.DS_Store

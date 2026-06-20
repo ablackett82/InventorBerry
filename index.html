@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>InventorBerry — Chat with History's Inventors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="device">
+    <!-- Top hardware: earpiece + brand -->
+    <div class="device-top">
+      <div class="earpiece"></div>
+      <div class="brand">InventorBerry</div>
+      <div class="cam"></div>
+    </div>
+
+    <!-- Screen -->
+    <div class="screen">
+      <!-- Status bar -->
+      <div class="statusbar">
+        <span class="carrier">EDGE</span>
+        <span class="signal" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i>
+        </span>
+        <span class="clock" id="clock">12:00</span>
+        <span class="battery" aria-hidden="true"><b></b></span>
+      </div>
+
+      <!-- ===== VIEW: Chat list ===== -->
+      <section class="view view-list active" id="view-list">
+        <header class="bb-header">
+          <span class="title">Messenger</span>
+          <div class="header-actions">
+            <button class="icon-btn" id="btn-settings" title="Settings" aria-label="Settings">⚙</button>
+            <button class="icon-btn" id="btn-new" title="New chat" aria-label="New chat">✎</button>
+          </div>
+        </header>
+        <div class="list" id="thread-list">
+          <!-- threads injected here -->
+        </div>
+        <div class="empty-state" id="list-empty">
+          <div class="empty-emoji">📡</div>
+          <p>No conversations yet.</p>
+          <p class="muted">Tap <b>✎</b> to summon an inventor across the ages.</p>
+        </div>
+      </section>
+
+      <!-- ===== VIEW: New chat ===== -->
+      <section class="view view-new" id="view-new">
+        <header class="bb-header">
+          <button class="icon-btn back" data-back="list" aria-label="Back">‹</button>
+          <span class="title">New Conversation</span>
+        </header>
+        <div class="new-body">
+          <div class="new-illustration">⏳</div>
+          <h2>Who shall we summon?</h2>
+          <p class="muted">Name an inventor, or describe what they made.</p>
+          <div class="new-input-wrap">
+            <span class="lead">I want to talk to the inventor of…</span>
+            <input type="text" id="new-input" placeholder="the telephone   ·   Nikola Tesla   ·   flight" autocomplete="off" />
+          </div>
+          <div class="suggestions" id="suggestions">
+            <button class="chip">the light bulb</button>
+            <button class="chip">Ada Lovelace</button>
+            <button class="chip">the printing press</button>
+            <button class="chip">dynamite</button>
+            <button class="chip">the telephone</button>
+          </div>
+          <button class="primary-btn" id="btn-summon">Summon</button>
+          <p class="new-error" id="new-error"></p>
+        </div>
+      </section>
+
+      <!-- ===== VIEW: Conversation ===== -->
+      <section class="view view-chat" id="view-chat">
+        <header class="bb-header chat-header">
+          <button class="icon-btn back" data-back="list" aria-label="Back">‹</button>
+          <div class="avatar" id="chat-avatar">?</div>
+          <div class="who">
+            <span class="title" id="chat-name">Inventor</span>
+            <span class="sub" id="chat-sub">—</span>
+          </div>
+          <button class="icon-btn" id="btn-delete-thread" title="Delete conversation" aria-label="Delete">🗑</button>
+        </header>
+        <div class="messages" id="messages"></div>
+        <div class="composer">
+          <button class="mic-btn" id="btn-mic" title="Speak" aria-label="Speak">🎙</button>
+          <textarea id="composer-input" rows="1" placeholder="Type a message…"></textarea>
+          <button class="send-btn" id="btn-send" aria-label="Send">➤</button>
+        </div>
+      </section>
+
+      <!-- ===== VIEW: Settings ===== -->
+      <section class="view view-settings" id="view-settings">
+        <header class="bb-header">
+          <button class="icon-btn back" data-back="list" aria-label="Back">‹</button>
+          <span class="title">Settings</span>
+        </header>
+        <div class="settings-body">
+          <label class="field-label" for="apikey-input">Anthropic API key</label>
+          <p class="muted small">Stored only in this browser (localStorage). Sent directly to Anthropic. Get one at console.anthropic.com.</p>
+          <div class="key-row">
+            <input type="password" id="apikey-input" placeholder="sk-ant-…" autocomplete="off" />
+            <button class="icon-btn" id="btn-reveal" title="Show/hide" aria-label="Show/hide">👁</button>
+          </div>
+          <button class="primary-btn" id="btn-save-key">Save key</button>
+          <p class="save-status" id="key-status"></p>
+
+          <div class="setting-row">
+            <span>Model</span>
+            <code>claude-haiku-4-5</code>
+          </div>
+
+          <hr />
+          <button class="danger-btn" id="btn-clear">Erase all conversations</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Trackpad / nav row -->
+    <div class="nav-row">
+      <button class="nav-btn" id="nav-call" aria-label="Call">📞</button>
+      <button class="nav-btn nav-menu" id="nav-menu" aria-label="Menu">≣</button>
+      <button class="nav-btn trackpad" id="nav-track" aria-label="Trackpad"></button>
+      <button class="nav-btn" id="nav-back" aria-label="Back">↩</button>
+      <button class="nav-btn end" id="nav-end" aria-label="End">📵</button>
+    </div>
+
+    <!-- Decorative QWERTY keyboard -->
+    <div class="keyboard" aria-hidden="true">
+      <div class="krow"><b>Q</b><b>W</b><b>E</b><b>R</b><b>T</b><b>Y</b><b>U</b><b>I</b><b>O</b><b>P</b></div>
+      <div class="krow indent"><b>A</b><b>S</b><b>D</b><b>F</b><b>G</b><b>H</b><b>J</b><b>K</b><b>L</b></div>
+      <div class="krow"><b>⇧</b><b>Z</b><b>X</b><b>C</b><b>V</b><b>B</b><b>N</b><b>M</b><b>⌫</b></div>
+      <div class="krow space"><b>!?</b><b>⎵</b><b>↵</b></div>
+    </div>
+  </div>
+
+  <p class="footer-note">A toy. Replies are AI roleplay, not the real historical figures.</p>
+
+  <script src="app.js"></script>
+</body>
+</html>
